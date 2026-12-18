@@ -1,0 +1,575 @@
+.manager {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 28px;
+  color: #102657;
+  font-family: yekan-bakh, Tahoma, sans-serif;
+  background:
+    radial-gradient(ellipse at 100% 0%, #f9731610, transparent 40%),
+    radial-gradient(ellipse at 0% 30%, #2b468513, transparent 50%), #f4f7fb;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.manager :global(.om-header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.manager h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.manager :global(.om-header) p {
+  font-size: 14px;
+  color: #78869e;
+}
+
+.manager :global(.om-eyebrow) {
+  font-size: 10px;
+  letter-spacing: 0.6px;
+}
+
+.manager button,
+.manager input,
+.manager select {
+  font: inherit;
+}
+
+.manager button {
+  cursor: pointer;
+}
+
+.manager button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.manager button:focus-visible,
+.manager a:focus-visible,
+.manager input:focus-visible,
+.manager select:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+}
+
+.manager :global(.om-panel) {
+  min-width: 0;
+  border: 1px solid #fff;
+  border-radius: 22px;
+  background: linear-gradient(130deg, #ffffffed, #ffffffb5);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px #10265707;
+  overflow: hidden;
+}
+
+.manager :global(.om-primary),
+.manager :global(.om-secondary) {
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  min-height: 42px;
+}
+
+.manager :global(.om-primary) {
+  background: #102657;
+  color: white;
+  border: 1px solid #102657;
+}
+
+.manager :global(.om-primary):hover {
+  background: #2b4685;
+}
+
+.manager :global(.om-secondary) {
+  background: #ffffffbc;
+  border: 1px solid #dbe3f0;
+  color: #2b4685;
+}
+
+.manager :global(.om-tabs) {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #10265712;
+}
+
+.manager :global(.om-tabs) button {
+  padding: 12px 16px;
+  font-size: 13px;
+  border-bottom: 3px solid transparent;
+  color: #72809b;
+}
+
+.manager :global(.om-tabs) button[aria-pressed="true"] {
+  border-color: #f97316;
+  color: #102657;
+  font-weight: 700;
+}
+
+.manager :global(.om-tabs) span {
+  display: inline-block;
+  border-radius: 7px;
+  background: #10265708;
+  padding: 3px 7px;
+  margin-right: 6px;
+  font-size: 13px;
+}
+
+.manager :global(.om-filters) {
+  padding: 20px;
+}
+
+.manager :global(.om-searchline) {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.manager :global(.om-search) {
+  flex: 1;
+}
+
+.manager label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #637391;
+  min-width: 0;
+}
+
+.manager input:not([type="checkbox"]),
+.manager select {
+  min-width: 0;
+  width: 100%;
+  background: #fff9;
+  border: 1px solid #dce3ee;
+  border-radius: 11px;
+  padding: 11px 12px;
+  color: #102657;
+  font-size: 14px;
+  height: 43px;
+}
+
+.manager input::placeholder {
+  color: #95a0b4;
+}
+
+.manager input[type="checkbox"] {
+  accent-color: #2b4685;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.manager :global(.om-help),
+.manager :global(.om-footnote) {
+  font-size: 13px;
+  color: #7b89a0;
+  line-height: 2;
+  margin-top: 10px;
+}
+
+.manager :global(.om-advanced) {
+  border-top: 1px solid #1026570c;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.manager :global(.om-filtergrid) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.manager :global(.om-presets) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+  font-size: 13px;
+  color: #71829c;
+}
+
+.manager :global(.om-presets) button {
+  border: 1px solid #e1e7f0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: #2b4685;
+  background: white;
+}
+
+.manager :global(.om-formactions) {
+  display: flex;
+  gap: 10px;
+}
+
+.manager :global(.om-active) {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 10px;
+  background: #2b468508;
+  color: #657a9e;
+}
+
+.manager :global(.om-active) button {
+  color: #c65a13;
+}
+
+.manager :global(.om-tablehead) {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: #6c7d98;
+}
+
+.manager :global(.om-tablewrap) {
+  overflow: auto;
+  width: 100%;
+}
+
+.manager table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.manager th {
+  font-size: 13px;
+  color: #6c7d98;
+  font-weight: 500;
+  background: #2b468506;
+  padding: 15px 16px;
+}
+
+.manager td {
+  padding: 20px 16px;
+  border-top: 1px solid #10265709;
+  vertical-align: middle;
+}
+
+.manager tbody tr:hover {
+  background: #2b468503;
+}
+
+.manager small {
+  display: block;
+  color: #8490a7;
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+.manager :global(.om-number) {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.manager :global(.om-phone) {
+  display: block;
+  width: fit-content;
+  color: #77879f;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.manager :global(.om-amount) {
+  font-weight: 700;
+}
+
+.manager :global(.om-date) {
+  font-size: 13px;
+  color: #647793;
+}
+
+.manager :global(.om-badge),
+.manager :global(.om-gateway) {
+  --badge-bg: #e2e8f0;
+  --badge-color: #475569;
+  --badge-border: #cbd5e1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--badge-border);
+  border-radius: 8px;
+  background: var(--badge-bg);
+  color: var(--badge-color);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* نقطهٔ کوچک کنار وضعیت */
+.manager :global(.om-badge)::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* موفق و تحویل‌شده */
+.manager :global(.om-paid),
+.manager :global(.om-delivered) {
+  --badge-bg: #d5ecdf;
+  --badge-color: #166044;
+  --badge-border: #b3d7c2;
+}
+
+/* ناموفق و لغوشده */
+.manager :global(.om-failed),
+.manager :global(.om-cancelled) {
+  --badge-bg: #f3dada;
+  --badge-color: #a52332;
+  --badge-border: #e7b7bd;
+}
+
+/* در انتظار */
+.manager :global(.om-pending) {
+  --badge-bg: #f5e5c9;
+  --badge-color: #8a5313;
+  --badge-border: #e4c998;
+}
+
+/* ارسال‌شده */
+.manager :global(.om-shipped) {
+  --badge-bg: #dce5f3;
+  --badge-color: #244879;
+  --badge-border: #bdcee5;
+}
+
+/* در حال پردازش */
+.manager :global(.om-processing) {
+  --badge-bg: #e5dff0;
+  --badge-color: #624184;
+  --badge-border: #cec0df;
+}
+
+/* درگاه‌ها: خط ظریف در لبهٔ راست */
+.manager :global(.om-gateway) {
+  border-inline-start: 3px solid var(--badge-color);
+  padding-inline: 9px 11px;
+}
+
+/* سامان */
+.manager :global(.om-sep) {
+  --badge-bg: #dde4f0;
+  --badge-color: #2b4685;
+  --badge-border: #becbe1;
+}
+
+/* سداد */
+.manager :global(.om-sadad) {
+  --badge-bg: #f7dfcc;
+  --badge-color: #a34e19;
+  --badge-border: #e8bf9e;
+}
+
+.manager :global(.om-rowactions) {
+  display: flex;
+  gap: 8px;
+}
+
+.manager :global(.om-rowactions)>* {
+  padding: 8px 10px;
+  border: 1px solid #dde4ee;
+  border-radius: 9px;
+  font-size: 10px;
+}
+
+.manager :global(.om-delete) {
+  color: #ba4660;
+}
+
+.manager :global(.om-restore) {
+  color: #047857;
+}
+
+.manager :global(.om-selected) {
+  background: #2b468507;
+}
+
+.manager :global(.om-bulk) {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 20px;
+  background: #102657;
+  color: #fff;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.manager :global(.om-bulk) button {
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.manager :global(.om-pagination) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 20px;
+  border-top: 1px solid #10265710;
+  font-size: 13px;
+  color: #6b7d98;
+  flex-wrap: wrap;
+}
+
+.manager :global(.om-pagination) label {
+  flex-direction: row;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.manager :global(.om-pagination) select {
+  width: 75px;
+  padding: 5px 8px;
+  height: 35px;
+}
+
+.manager :global(.om-pagination) button {
+  padding: 8px 12px;
+  border: 1px solid #dde4ef;
+  background: #fff8;
+  border-radius: 9px;
+  margin: 0 3px;
+}
+
+.manager :global(.om-error) {
+  background: #fff1f2;
+  color: #b42348;
+  border: 1px solid #ffe0e5;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.manager :global(.om-notice) {
+  background: #fff7ed;
+  color: #975622;
+  border: 1px solid #ffedd5;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.manager :global(.om-empty) {
+  text-align: center;
+  padding: 60px 20px;
+  color: #8b98ae;
+}
+
+.manager :global(.om-empty) strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #657b9d;
+}
+
+.manager :global(.om-skeleton) {
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #edf1f8, #f8faff, #edf1f8);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .manager :global(.om-searchline) {
+    flex-wrap: wrap;
+  }
+
+  .manager :global(.om-search) {
+    flex-basis: 60%;
+  }
+
+  .manager :global(.om-filtergrid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .manager {
+    padding: 12px;
+    gap: 15px;
+  }
+
+  .manager h1 {
+    font-size: 23px;
+  }
+
+  .manager :global(.om-header) {
+    align-items: flex-start;
+  }
+
+  .manager :global(.om-filters) {
+    padding: 14px;
+  }
+
+  .manager :global(.om-searchline)>label {
+    flex-basis: 100%;
+  }
+
+  .manager :global(.om-searchline)>button {
+    flex: 1;
+  }
+
+  .manager :global(.om-filtergrid) {
+    gap: 12px;
+  }
+
+  .manager :global(.om-tablehead) {
+    flex-direction: column;
+  }
+
+  .manager :global(.om-tabs) button {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .manager :global(.om-pagination) {
+    padding: 14px;
+    justify-content: center;
+  }
+
+  .manager :global(.om-header) p {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manager :global(.om-skeleton) {
+    animation: none;
+  }
+}

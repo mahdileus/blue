@@ -1,0 +1,205 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 20px;
+  border-top: 1px solid #dce4ef;
+  background: #f7f9fc;
+  color: #71809a;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.root .summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.8;
+}
+
+.root .summary strong {
+  color: #2b4685;
+  font-weight: 700;
+}
+
+.root .separator {
+  width: 1px;
+  height: 12px;
+  background: #d5ddeb;
+}
+
+.root .navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.root .button {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #d8e0ee;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #40577e;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    color 180ms;
+}
+
+.root .button:hover:not(:disabled):not(.active) {
+  border-color: #b8c7e0;
+  background: #e8eef7;
+  color: #102657;
+}
+
+.root .pageButton {
+  min-width: 36px;
+  padding-inline: 8px;
+}
+
+.root .active {
+  border-color: #2b4685;
+  background: #2b4685;
+  color: #ffffff;
+  box-shadow: 0 2px 5px #10265712;
+}
+
+.root .activeDot {
+  position: absolute;
+  bottom: -4px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 0 2px #f7f9fc;
+}
+
+.root .button:disabled {
+  border-color: #e5eaf2;
+  background: #f0f3f8;
+  color: #9aa7bc;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.root .active:disabled {
+  border-color: #b9c8df;
+  background: #dce5f3;
+  color: #40577e;
+}
+
+.root .ellipsis {
+  padding-inline: 3px;
+  color: #8c9ab1;
+}
+
+.root .sizeLabel {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #71809a;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.root .selectWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.root .select {
+  appearance: none;
+  width: 76px;
+  min-width: 76px;
+  height: 36px;
+  padding: 0 12px 0 28px;
+  border: 1px solid #c5d1e4;
+  border-radius: 8px;
+  background: #e8eef7;
+  color: #2b4685;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    border-color 180ms;
+}
+
+.root .select:hover:not(:disabled) {
+  border-color: #aabdd9;
+  background: #dde6f3;
+}
+
+.root .select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.root .selectArrow {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #536d97;
+  pointer-events: none;
+}
+
+.root .button:focus-visible,
+.root .select:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1200px) {
+  .root {
+    justify-content: center;
+  }
+
+  .root .summary {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .root {
+    gap: 14px;
+    padding: 16px 12px;
+  }
+
+  .root .navigation {
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .root .button {
+    padding-inline: 9px;
+  }
+
+  .root .pageButton {
+    min-width: 32px;
+    padding-inline: 6px;
+  }
+}
