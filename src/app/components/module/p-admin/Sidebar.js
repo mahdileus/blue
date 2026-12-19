@@ -175,14 +175,14 @@ function SidebarContent({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/bluenial/Group.png"
-              alt="دیجی باربر"
+              alt="بلو نیل"
               className="max-h-9 max-w-9 object-contain"
             />
           </div>
 
           <div className="min-w-0">
             <p className="text-[13px] font-bold text-[#141414]">
-              دیجی باربر
+              بلو نیل
             </p>
             <p className="mt-0.5 text-[10px] text-[#6a6663]">
               پنل مدیریت فروشگاه

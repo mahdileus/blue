@@ -90,7 +90,7 @@ export default function Slideres({
     <div
       dir="rtl"
       role="region"
-      aria-label="پیشنهادهای دیجی باربر"
+      aria-label="پیشنهادهای بلو نیل"
       className={`min-w-0 ${wrapperClassName}`}
       onFocusCapture={() => {
         swiperRef.current?.autoplay?.stop();
@@ -158,7 +158,7 @@ export default function Slideres({
 
               <img
                 src={item.image}
-                alt={item.title || "پیشنهاد ویژه دیجی باربر"}
+                alt={item.title || "پیشنهاد ویژه بلو نیل"}
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={isFirstHero ? "high" : "auto"}
                 decoding="async"

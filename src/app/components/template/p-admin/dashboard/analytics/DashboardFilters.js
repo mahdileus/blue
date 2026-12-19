@@ -95,7 +95,7 @@ export default function DashboardFilters({ period }) {
     <header className="dash-header" aria-busy={pending}>
       <div className="dash-heading">
         <div>
-          <p className="dash-eyebrow"> دیجی باربر / مرکز مدیریت</p>
+          <p className="dash-eyebrow"> بلو نیل / مرکز مدیریت</p>
           <h1>نبض فروشگاه</h1>
           <p className="dash-caption">
             تصویر روشن فروش، مشتریان و کارهای امروز

@@ -117,7 +117,7 @@ export default function CheckoutResultContent() {
       >
         <div className="border-b border-border px-5 py-4 sm:px-7">
           <p className="text-xs font-medium text-text-muted">
-            دیجی باربر
+            بلو نیل
             <span aria-hidden="true" className="mx-2 text-border">
               /
             </span>

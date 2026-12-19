@@ -127,7 +127,7 @@ export async function PATCH(req, { params }) {
     if (type !== null) {
       const parsedType = type.toString().trim();
 
-      if (!["main", "middle","last"].includes(parsedType)) {
+      if (!["main", "middle", "last", "story"].includes(parsedType)) {
         return NextResponse.json(
           { success: false, message: "نوع پوستر نامعتبر است" },
           { status: 400 }

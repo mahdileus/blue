@@ -45,7 +45,7 @@ export default function ArticlesArchivePage({
                 <FiBookOpen aria-hidden="true" className="h-6 w-6 text-action" />
 
                 <h1 className="text-2xl font-bold text-text-dark md:text-3xl">
-                  مجله دیجی باربر
+                  مجله بلو نیل
                 </h1>
               </div>
 

@@ -12,7 +12,7 @@ export default function FlipServices({ techs }) {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h3 className="text-xl md:text-2xl font-semibold text-[var(--color-text)]">
-              سرویس‌های اپل‌سیتی
+              سرویس‌های بلو نیل
             </h3>
             <p className="mt-2 text-[var(--color-text)]/70">
               روی هر کارت کلیک کنید تا توضیحات کامل‌تر نمایش داده شوند.

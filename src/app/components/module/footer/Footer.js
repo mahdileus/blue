@@ -25,7 +25,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-border py-5 text-xs leading-6 text-text-muted lg:flex-row">
-          <p>استفاده از مطالب فروشگاه اینترنتی دیجی باربر برای مقاصد غیرتجاری و با ذکر منبع بلامانع است.</p>
+          <p>استفاده از مطالب فروشگاه اینترنتی بلو نیل برای مقاصد غیرتجاری و با ذکر منبع بلامانع است.</p>
           <T1 />
         </div>
       </div>

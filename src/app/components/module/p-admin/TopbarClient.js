@@ -28,7 +28,7 @@ export default function TopbarClient({
             </p>
 
             <p className="mt-1 hidden text-[11px] text-[#6a6663] sm:block">
-              مدیریت فروشگاه دیجی باربر
+              مدیریت فروشگاه بلو نیل
             </p>
           </div>
         </div>

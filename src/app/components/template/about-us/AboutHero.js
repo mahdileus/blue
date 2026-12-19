@@ -46,7 +46,7 @@ export default function AboutHero() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--color-primary)]" />
               </span>
 
-              درباره اپل‌سیتی
+              درباره بلو نیل
             </div>
 
             {/* Title */}
@@ -57,7 +57,7 @@ export default function AboutHero() {
                 leading-snug
               "
             >
-              تجربه‌ای شفاف، سریع و مدرن در دنیای تکنولوژی و خرید محصولات دیجیتال
+              خرید تجهیزات و لوازم کاشت و طراحی ناخن
             </h2>
 
             {/* Decorative gradient line */}
@@ -79,7 +79,7 @@ export default function AboutHero() {
                 leading-8
               "
             >
-              اپل‌سیتی یک بازارگاه تخصصی و شفاف برای خرید محصولات اپل و دیجیتال است.
+              بلو نیل فروشگاه تخصصی تجهیزات و لوازم ناخن است.
               ما تلاش می‌کنیم با ارائه تجربه‌ای ساده، سریع و دقیق،
               انتخاب و خرید را برای شما هوشمندانه‌تر و آگاهانه‌تر کنیم.
               از مقایسه فروشندگان تا بررسی مشخصات و قیمت‌ها،

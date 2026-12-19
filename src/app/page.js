@@ -10,10 +10,12 @@ import "@/models/ArticleCategory";
 import { authUser } from "@/utils/auth-server";
 import { getProductPricing } from "@/utils/productPricing";
 
-import { categoriesData } from "./components/template/shop/categories/categoriesData";
+import { getNavbarCategories } from "@/lib/navigation/getNavbarCategories";
+import Poster from "@/models/Poster";
+import Manufacturer from "@/models/Manufacturer";
 
-import { StoryStrip, CategoryPosters } from "./components/template/main/BlueNial";
-import Categories from "./components/template/shop/categories/Categories";
+import { StoryStrip, CategoryPosters, CategoryRail, BrandRail, CollectionGrid } from "./components/template/main/BlueNial";
+
 import SpecialOffer from "./components/template/shop/special-offer/SpecialOffer";
 import HeroSlider from "./components/template/shop/sliders/HeroSlider";
 import MiddleSlider from "./components/template/shop/sliders/MiddleSlider";
@@ -24,9 +26,9 @@ import Navbar from "./components/module/navbar/Navbar";
 import Footer from "./components/module/footer/Footer";
 
 export const metadata = {
-  title: "دیجی باربر | فروشگاه تخصصی لوازم کاشت و طراحی ناخن",
+  title: "بلو نیل | فروشگاه تخصصی لوازم کاشت و طراحی ناخن",
   description:
-    "فروشگاه دیجی باربر؛ خرید انواع مواد کاشت ناخن، لاک ژل، دستگاه سوهان برقی، سر سوهان، پرایمر، ضد قارچ و لوازم طراحی و مانیکور ناخن.",
+    "فروشگاه بلو نیل؛ خرید انواع مواد کاشت ناخن، لاک ژل، دستگاه سوهان برقی، سر سوهان، پرایمر، ضد قارچ و لوازم طراحی و مانیکور ناخن.",
 };
 
 // محصولات ساده موجود
@@ -167,37 +169,12 @@ function serializeProducts(products, user) {
   return JSON.parse(JSON.stringify(serializedProducts));
 }
 
-// دریافت مسیر کامل والد و فرزند
-async function buildCategoryPath(category, categoryMap) {
-  const path = [];
-  const visited = new Set();
-
-  let current = category;
-
-  while (current) {
-    const id = String(current._id);
-
-    if (visited.has(id)) break;
-
-    visited.add(id);
-    path.unshift(current.slug);
-
-    if (!current.parent) break;
-
-    const parentId = String(current.parent);
-
-    current = categoryMap.get(parentId) || null;
-  }
-
-  return path;
-}
-
 // دریافت محصولات دسته و زیردسته‌های آن
 async function getCategoryProducts(categoryIds, user, limit = 8) {
-  if (!categoryIds.length) return [];
+  if (categoryIds && !categoryIds.length) return [];
 
   const products = await ProductModel.find({
-    category: { $in: categoryIds },
+    ...(categoryIds ? { category: { $in: categoryIds } } : {}),
     publishStatus: "published",
     status: "in_stock",
     $and: [inStockFilter],
@@ -236,104 +213,38 @@ export default async function HomePage() {
 
   const user = await authUser();
 
-  // تمام دسته‌بندی‌ها برای شناسایی روابط والد و فرزند
-  const allCategories = await Category.find({})
-    .select("_id title slug parent isActive")
-    .lean();
-
-  const categoryMap = new Map(
-    allCategories.map((category) => [
-      String(category._id),
-      category,
-    ])
-  );
-
-  const childrenMap = new Map();
-
-  for (const category of allCategories) {
-    if (!category.parent) continue;
-
-    const parentId = String(category.parent);
-
-    if (!childrenMap.has(parentId)) {
-      childrenMap.set(parentId, []);
-    }
-
-    childrenMap.get(parentId).push(category);
+  // Use the same ordered catalog and nested URLs as the storefront menu.
+  const [tabs, categories, counts, stories, brands, posters] = await Promise.all([
+    getNavbarCategories(),
+    Category.find({ isActive: true }).select("_id slug").lean(),
+    ProductModel.aggregate([
+      { $match: { publishStatus: "published", status: "in_stock", ...inStockFilter } },
+      { $group: { _id: "$category", count: { $sum: 1 } } },
+    ]),
+    Poster.getActivePosters("story").select("title subtitle image mobileImage href linkTarget buttonText").lean(),
+    Manufacturer.find({ isActive: true }).select("title logo slug").sort({ sortOrder: 1, title: 1 }).limit(12).lean(),
+    Poster.getActivePosters("main").select("-_id title image mobileImage href linkTarget").lean(),
+  ]);
+  const ids = new Map(categories.map(item => [item.slug, String(item._id)]));
+  const stockCounts = new Map(counts.map(item => [String(item._id), item.count]));
+  const catalog = tabs.map(tab => {
+    const links = [tab, ...tab.sections.flatMap(section => [section, ...section.items])];
+    const categoryIds = [...new Set(links.map(item =>
+      ids.get(decodeURIComponent(item.path.split("/").pop()))
+    ).filter(Boolean))];
+    const count = categoryIds.reduce((sum,id) => sum + (stockCounts.get(id) || 0), 0);
+    return { id: tab.path, title: tab.title, href: tab.path, count, categoryIds };
+  });
+  const featured = catalog.filter(item => item.count > 0).slice(0, 8);
+  const categorySections = await Promise.all(featured.map(async item => ({
+    ...item, products: await getCategoryProducts(item.categoryIds, user, 8),
+  })));
+  if (!categorySections.some(section => section.products.length)) {
+    const products = await getCategoryProducts(null, user, 12);
+    if (products.length) categorySections.push({
+      id: "latest", title: "جدیدترین محصولات", href: "/products", products,
+    });
   }
-
-  function getDescendantIds(categoryId) {
-    const ids = [];
-    const visited = new Set();
-    const queue = [String(categoryId)];
-
-    while (queue.length) {
-      const id = queue.shift();
-
-      if (visited.has(id)) continue;
-
-      visited.add(id);
-      ids.push(id);
-
-      const children = childrenMap.get(id) || [];
-
-      for (const child of children) {
-        queue.push(String(child._id));
-      }
-    }
-
-    return ids;
-  }
-
-  // پیدا کردن 9 دسته‌بندی دیجی باربر
-  const categorySections = await Promise.all(
-    categoriesData.map(async (item) => {
-      const category = allCategories.find(
-        (category) => category.slug === item.slug
-      );
-
-      if (!category) {
-        console.warn(
-          "[BLUE_NAIL_CATEGORY_NOT_FOUND]",
-          item.title,
-          item.slug
-        );
-
-        return {
-          ...item,
-          products: [],
-          href: `/products/category/${encodeURIComponent(
-            item.slug
-          )}`,
-        };
-      }
-
-      const path = await buildCategoryPath(
-        category,
-        categoryMap
-      );
-
-      const href =
-        "/products/category/" +
-        path.map(encodeURIComponent).join("/");
-
-      const categoryIds = getDescendantIds(
-        category._id
-      );
-
-      const products = await getCategoryProducts(
-        categoryIds,
-        user,
-        8
-      );
-
-      return {
-        ...item,
-        href,
-        products,
-      };
-    })
-  );
 
   const [specialOfferProducts, articles] =
     await Promise.all([
@@ -361,10 +272,12 @@ export default async function HomePage() {
     JSON.stringify(articles)
   );
 
-  // تقسیم دسته‌بندی‌ها بین اسلایدرها
-  const firstSections = categorySections.slice(0, 3);
-  const middleSections = categorySections.slice(3, 6);
-  const lastSections = categorySections.slice(6, 9);
+  const available = categorySections.filter(section => section.products.length);
+  const highlights = available.flatMap(section => section.products.slice(0, 2)).slice(0, 8).map(product => ({
+    title: product.title, href: "/products/" + product.slug,
+    image: product.thumbnail, id: product._id,
+  }));
+  const storyItems = stories.map(({ _id, ...story }) => ({ ...story, id: String(_id) }));
 
   function renderSection(section) {
     if (!section.products.length) return null;
@@ -390,39 +303,33 @@ export default async function HomePage() {
           role={user?.role}
         />
 
-        <HeroSlider />
-        <StoryStrip posts={safeArticles} />
-
-
-        <Categories
-          categories={categorySections.map((section) => ({
-            id: section.id,
-            title: section.title,
-            icon: section.icon,
-            alt: section.alt,
-            href: section.href,
-          }))}
-        />
-
-        {specialOfferProducts.length > 0 && (
-          <SpecialOffer products={specialOfferProducts} />
-        )}
-
-        <CategoryPosters sections={categorySections.slice(0, 4)} />
-        {firstSections.map(renderSection)}
-
-        <MiddleSlider />
-
-        {middleSections.map(renderSection)}
-
-        <CategoryPosters sections={categorySections.slice(4, 8)} />
-        <LastSlider />
-
-        {lastSections.map(renderSection)}
-
-        <div className="container">
-          <LatestArticle posts={safeArticles} />
-        </div>
+        <main className="bn-home">
+          <HeroSlider posters={posters} products={highlights} />
+          <StoryStrip stories={storyItems} highlights={highlights} />
+          <CategoryRail items={catalog} />
+          {specialOfferProducts.length > 0 && <SpecialOffer products={specialOfferProducts} />}
+          <CategoryPosters />
+          {available.slice(0, 2).map(renderSection)}
+          {!available.length && !specialOfferProducts.length && (
+            <p className="container text-center">در حال حاضر محصول موجودی برای نمایش نداریم.</p>
+          )}
+          <CategoryRail items={catalog} detailed />
+          <MiddleSlider />
+          {available.slice(2, 3).map(renderSection)}
+          <BrandRail brands={brands.map(({title,logo,slug}) => ({title,logo,slug}))} />
+          {available.slice(3, 4).map(renderSection)}
+          <CollectionGrid groups={available.slice(0,4).map(section => ({
+            title: section.title, href: section.href,
+            items: section.products.slice(0,4).map(product => ({
+              title: product.title, href: "/products/" + product.slug, image: product.thumbnail,
+            })),
+          }))} />
+          {available.slice(4).map(renderSection)}
+          <LastSlider />
+          {safeArticles.length > 0 && <div className="container">
+            <LatestArticle posts={safeArticles} />
+          </div>}
+        </main>
 
         <Footer />
       </div>

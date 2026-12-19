@@ -46,7 +46,7 @@ const posterSchema = new mongoose.Schema(
         },
         type: {
             type: String,
-            enum: ["main", "middle", "last"],
+            enum: ["main", "middle", "last", "story"],
             required: true,
             default: "main",
             index: true,

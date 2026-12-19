@@ -30,7 +30,7 @@ export async function POST(req) {
       );
     }
 
-    if (!["main", "middle","last"].includes(type)) {
+    if (!["main", "middle", "last", "story"].includes(type)) {
       return NextResponse.json(
         { success: false, message: "نوع پوستر نامعتبر است" },
         { status: 400 }
@@ -122,7 +122,7 @@ export async function GET(req) {
     const filter = {};
 
     if (type) {
-      if (!["main", "middle","last"].includes(type)) {
+      if (!["main", "middle", "last", "story"].includes(type)) {
         return NextResponse.json(
           { success: false, message: "نوع پوستر نامعتبر است" },
           { status: 400 }

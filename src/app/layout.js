@@ -5,7 +5,7 @@ import MobileBottomNav from "./components/module/footer/MobileBottomNav";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "دیجی باربر",
+  title: "بلو نیل",
   description: "مرجع تخصصی ناخن",
 };
 

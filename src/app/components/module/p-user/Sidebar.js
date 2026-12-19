@@ -113,7 +113,7 @@ export default function Sidebar({
         <Link
           href="/"
           onClick={onNavigate}
-          aria-label="دیجی باربر، صفحه اصلی"
+          aria-label="بلو نیل، صفحه اصلی"
           className="
             rounded-sm focus-visible:outline-2
             focus-visible:outline-offset-4
@@ -124,7 +124,7 @@ export default function Sidebar({
             src="/bluenial/Group.png"
             width={104}
             height={40}
-            alt="دیجی باربر"
+            alt="بلو نیل"
             className="h-10 w-[104px] object-contain"
           />
         </Link>
@@ -171,7 +171,7 @@ export default function Sidebar({
             </p>
 
             <p className="mt-1 text-[11px] text-text-muted">
-              حساب کاربری دیجی باربر
+              حساب کاربری بلو نیل
             </p>
           </div>
         </div>

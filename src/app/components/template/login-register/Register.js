@@ -167,7 +167,7 @@ export default function Register({ showLoginForm, onBusyChange }) {
         </h2>
 
         <p className="mt-2 text-xs leading-7 text-text-muted">
-          اطلاعات خود را برای ثبت‌نام در دیجی باربر وارد کنید.
+          اطلاعات خود را برای ثبت‌نام در بلو نیل وارد کنید.
         </p>
       </div>
 

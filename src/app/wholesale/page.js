@@ -16,7 +16,7 @@ import WholesalePartnerRequest from "../components/template/wholesale/WholesaleP
 
 export const metadata = {
   title: "خرید عمده",
-  description: "ورود یا ثبت نام برای خرید عمده از دیجی باربر",
+  description: "ورود یا ثبت نام برای خرید عمده از بلو نیل",
 };
 
 export default async function WholesalePage() {
@@ -45,7 +45,7 @@ export default async function WholesalePage() {
             </div>
 
             <h1 className="text-2xl font-bold text-gray-800 md:text-4xl">
-              خرید عمده از دیجی باربر
+              خرید عمده از بلو نیل
             </h1>
 
             <p className="mt-3 text-sm leading-7 text-gray-500 md:text-base">
@@ -113,7 +113,7 @@ function WholesaleBenefits() {
   return (
     <div className="mt-12 rounded-[2rem] border border-gray-100 bg-white p-6 shadow-sm">
       <h2 className="mb-6 text-center text-xl font-bold text-gray-800 md:text-2xl">
-        مزایای خرید عمده از دیجی باربر
+        مزایای خرید عمده از بلو نیل
       </h2>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

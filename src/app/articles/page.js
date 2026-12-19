@@ -7,9 +7,9 @@ import Navbar from "../components/module/navbar/Navbar";
 import { authUser } from "@/utils/auth-server";
 
 export const metadata = {
-  title: "مقالات و آموزش‌ها | دیجی باربر",
+  title: "مقالات و آموزش‌ها | بلو نیل",
   description:
-    "مقالات و راهنمای انتخاب محصولات آرایشی، بهداشتی و مراقبت از پوست، مو و ناخن در دیجی باربر.",
+    "مقالات و راهنمای انتخاب محصولات آرایشی، بهداشتی و مراقبت از پوست، مو و ناخن در بلو نیل.",
 };
 
 const ARTICLES_PER_PAGE = 9;

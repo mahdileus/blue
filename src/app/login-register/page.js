@@ -103,7 +103,7 @@ export default function LoginRegister() {
         >
           <Link
             href="/"
-            aria-label="صفحه اصلی دیجی باربر"
+            aria-label="صفحه اصلی بلو نیل"
             className="
               inline-flex shrink-0 rounded-sm
               focus-visible:outline-2
@@ -112,8 +112,8 @@ export default function LoginRegister() {
             "
           >
             <img
-              src="/pic/header/logo.png"
-              alt="دیجی باربر"
+              src="/bluenial/Group.png"
+              alt="بلو نیل"
               className="h-12 w-28 object-contain sm:w-32"
             />
           </Link>
@@ -149,7 +149,7 @@ export default function LoginRegister() {
         <div className="w-full max-w-[440px]">
           <div className="mb-6 text-center">
             <p className="mb-2 text-xs font-medium text-action">
-              دیجی باربر
+              بلو نیل
             </p>
 
             <h1 className="text-xl font-bold text-text-dark">
@@ -261,7 +261,7 @@ export default function LoginRegister() {
           </section>
 
           <p className="mx-auto mt-5 max-w-sm text-center text-[11px] leading-7 text-text-muted">
-            با ورود یا ثبت‌نام، قوانین و شرایط استفاده از دیجی باربر
+            با ورود یا ثبت‌نام، قوانین و شرایط استفاده از بلو نیل
             را می‌پذیرید.
           </p>
         </div>

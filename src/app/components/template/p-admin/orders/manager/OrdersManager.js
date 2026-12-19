@@ -122,7 +122,7 @@ export default function OrdersManager() {
     <section dir="rtl" className={styles.manager}>
       <header className="om-header">
         <div>
-          <p className="om-eyebrow">دیجی باربر / مدیریت فروشگاه</p>
+          <p className="om-eyebrow">بلو نیل / مدیریت فروشگاه</p>
           <h1>سفارش‌ها</h1>
           <p>جست‌وجو، پیگیری پرداخت و مدیریت سفارش‌ها</p>
         </div>

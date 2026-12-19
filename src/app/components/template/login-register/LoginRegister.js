@@ -78,7 +78,7 @@ export default function LoginRegister() {
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link
             href="/"
-            aria-label="صفحه اصلی دیجی باربر"
+            aria-label="صفحه اصلی بلو نیل"
             className="
               shrink-0 rounded-sm
               focus-visible:outline-2
@@ -88,7 +88,7 @@ export default function LoginRegister() {
           >
             <img
               src="/bluenial/Group.png"
-              alt="دیجی باربر"
+              alt="بلو نیل"
               className="h-11 w-28 object-contain"
             />
           </Link>
@@ -114,7 +114,7 @@ export default function LoginRegister() {
         <div className="w-full max-w-[440px]">
           <div className="mb-6 text-center">
             <h1 className="text-xl font-bold text-text-dark">
-              {isForgot ? "بازیابی حساب کاربری" : "حساب کاربری دیجی باربر"}
+              {isForgot ? "بازیابی حساب کاربری" : "حساب کاربری بلو نیل"}
             </h1>
 
             <p className="mt-2 text-xs leading-7 text-text-muted">
@@ -191,7 +191,7 @@ export default function LoginRegister() {
           </section>
 
           <p className="mt-5 text-center text-[11px] leading-7 text-text-muted">
-            فروشگاه محصولات آرایشی، بهداشتی و مراقبت شخصی دیجی باربر
+            فروشگاه محصولات آرایشی، بهداشتی و مراقبت شخصی بلو نیل
           </p>
         </div>
       </div>

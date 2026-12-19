@@ -8,9 +8,9 @@ import Footer from "../components/module/footer/Footer";
 import ContactIcon from "./ContactIcons";
 
 export const metadata = {
-  title: "تماس با ما | فروشگاه دیجی باربر",
+  title: "تماس با ما | فروشگاه بلو نیل",
   description:
-    "راه‌های ارتباط با فروشگاه دیجی باربر برای پرسش درباره محصولات، سفارش‌ها و همکاری.",
+    "راه‌های ارتباط با فروشگاه بلو نیل برای پرسش درباره محصولات، سفارش‌ها و همکاری.",
 };
 
 const contact = {
@@ -88,7 +88,7 @@ export default async function ContactUsPage() {
               <div>
                 <span className="inline-flex items-center gap-2 text-xs font-medium text-action">
                   <ContactIcon name="chat" className="h-4 w-4" />
-                  ارتباط با دیجی باربر
+                  ارتباط با بلو نیل
                 </span>
 
                 <h1
@@ -105,7 +105,7 @@ export default async function ContactUsPage() {
               <p className="max-w-xl text-sm leading-8 text-text-muted lg:pt-8">
                 برای پرسش درباره محصولات، پیگیری سفارش یا آشنایی با
                 شرایط همکاری، با ما در ارتباط باشید. پیشنهادها و
-                تجربه‌های شما به بهترشدن خدمات دیجی باربر کمک می‌کند.
+                تجربه‌های شما به بهترشدن خدمات بلو نیل کمک می‌کند.
               </p>
             </div>
           </div>

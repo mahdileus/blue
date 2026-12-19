@@ -1,10 +1,10 @@
 "use client";
 
 const STORE_INFO = {
-  name: "دیجی باربر",
+  name: "بلو نیل",
   phone: " 09399999576",
   address: " آدرس تهران شهران بالاتر از فلکه دوم بلوار نیمایوشیج خیابان الوند پلاک 18 واحد 9",
-  logo: "/pic/header/logo.png",
+  logo: "/bluenial/Group.png",
 };
 
 function formatPrice(price) {

@@ -40,7 +40,7 @@ export default function Topbar({ fullName = "کاربر" }) {
 
         <Link
           href="/"
-          aria-label="دیجی باربر، صفحه اصلی"
+          aria-label="بلو نیل، صفحه اصلی"
           className="
             inline-flex rounded-sm
             focus-visible:outline-2 focus-visible:outline-offset-4
@@ -51,7 +51,7 @@ export default function Topbar({ fullName = "کاربر" }) {
             src="/bluenial/Group.png"
             width={84}
             height={32}
-            alt="دیجی باربر"
+            alt="بلو نیل"
             className="h-8 w-[84px] object-contain"
           />
         </Link>

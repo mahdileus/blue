@@ -46,7 +46,7 @@ export default function MobileHeader({ partnerStatus, productCategories, account
         className="fixed inset-y-0 start-0 end-auto m-0 h-dvh max-h-none w-[min(85vw,22rem)] max-w-none bg-white p-0 text-text backdrop:bg-black/30">
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-border bg-fifth px-4 py-3">
-            <h2 id={titleId} className="text-base font-semibold">دیجی باربر</h2>
+            <h2 id={titleId} className="text-base font-semibold">بلو نیل</h2>
             <button type="button" aria-label="بستن منو" onClick={() => dialog.current.close()} className="grid size-11 place-items-center rounded-lg hover:bg-white"><FiX size={20}/></button>
           </div>
           <div className="min-h-0 flex-1 overflow-auto p-3"><MobileNav productCategories={productCategories} partnerStatus={partnerStatus} onClick={() => dialog.current.close()} /></div>

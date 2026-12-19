@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { Pagination, A11y } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
@@ -10,6 +11,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 export default function SpecialOffer({ products = [] }) {
+  const slider = useRef(null);
   const items = Array.isArray(products)
     ? products.filter(Boolean)
     : [];
@@ -19,17 +21,19 @@ export default function SpecialOffer({ products = [] }) {
   return (
     <section
       dir="rtl"
-      aria-label="پیشنهادهای ویژه دیجی باربر"
+      aria-label="پیشنهادهای ویژه بلو نیل"
       className="bn-deals font-yekan-bakh"
     >
       <div className="site-container flex flex-col gap-5 py-5 lg:flex-row lg:items-stretch lg:gap-6">
-        <SpecialOfferIntro />
+        <SpecialOfferIntro slider={slider} />
 
         <div className="min-w-0 flex-1">
           <Swiper
+            onSwiper={instance => { slider.current = instance; }}
+            rewind
             dir="rtl"
             modules={[Pagination, A11y]}
-            slidesPerView={1.35}
+            slidesPerView={1}
             spaceBetween={8}
             speed={450}
             watchOverflow
@@ -64,7 +68,7 @@ export default function SpecialOffer({ products = [] }) {
                 spaceBetween: 12,
               },
               1280: {
-                slidesPerView: 4,
+                slidesPerView: 5,
                 spaceBetween: 12,
               },
             }}

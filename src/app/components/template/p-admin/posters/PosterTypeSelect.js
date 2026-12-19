@@ -18,6 +18,7 @@ export default function PosterTypeSelect({ value, onChange }) {
         >
           <option value="main">اصلی (Hero)</option>
           <option value="middle">میانی (Middle)</option>
+          <option value="story">استوری صفحه اصلی</option>
           <option value="last">آخری (Last)</option>
         </select>
 

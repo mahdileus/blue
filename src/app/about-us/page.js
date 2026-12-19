@@ -8,9 +8,9 @@ import Footer from "../components/module/footer/Footer";
 import AboutIcon from "./AboutIcons";
 
 export const metadata = {
-  title: "درباره ما | فروشگاه دیجی باربر",
+  title: "درباره ما | فروشگاه بلو نیل",
   description:
-    "آشنایی با دیجی باربر؛ فروشگاه محصولات آرایشی، بهداشتی و مراقبت از پوست، مو و ناخن.",
+    "آشنایی با بلو نیل؛ فروشگاه محصولات آرایشی، بهداشتی و مراقبت از پوست، مو و ناخن.",
 };
 
 const values = [
@@ -93,7 +93,7 @@ export default async function AboutPage() {
               <div>
                 <span className="inline-flex items-center gap-2 text-xs font-medium text-action">
                   <AboutIcon name="shop" className="h-4 w-4" />
-                  آشنایی با دیجی باربر
+                  آشنایی با بلو نیل
                 </span>
 
                 <h1
@@ -110,13 +110,13 @@ export default async function AboutPage() {
                   dir="ltr"
                   className="mt-4 text-left text-[11px] tracking-[0.18em] text-text-muted lg:text-right"
                 >
-                  ABOUT DIGI BARBER
+                  ABOUT BLUE NAIL
                 </p>
               </div>
 
               <div className="min-w-0 lg:pt-8">
                 <p className="text-sm leading-8 text-text-muted md:text-base md:leading-9">
-                  دیجی باربر، فروشگاه محصولات آرایشی، بهداشتی و مراقبت
+                  بلو نیل، فروشگاه محصولات آرایشی، بهداشتی و مراقبت
                   شخصی است. ما تلاش می‌کنیم دسترسی به محصولات موردنیازتان
                   را ساده‌تر کنیم؛ تا بتوانید با آرامش بررسی کنید،
                   مقایسه کنید و متناسب با نیاز خود انتخاب کنید.
@@ -155,7 +155,7 @@ export default async function AboutPage() {
               <p>
                 انتخاب محصولات زیبایی و مراقبتی، برای هر فرد متفاوت
                 است. نوع پوست و مو، سلیقه و نیازهای روزانه، همگی
-                در این انتخاب نقش دارند. به همین دلیل، در دیجی باربر
+                در این انتخاب نقش دارند. به همین دلیل، در بلو نیل
                 به تنوع محصولات و اطلاعاتی که برای انتخاب آن‌ها نیاز
                 دارید توجه می‌کنیم.
               </p>
@@ -169,7 +169,7 @@ export default async function AboutPage() {
               </p>
 
               <p>
-                ارتباط با شما بخشی از مسیر بهترشدن دیجی باربر است.
+                ارتباط با شما بخشی از مسیر بهترشدن بلو نیل است.
                 پرسش‌ها، پیشنهادها و تجربه‌های شما کمک می‌کنند
                 خدمات و تجربه خرید فروشگاه را بهبود دهیم.
               </p>
@@ -226,7 +226,7 @@ export default async function AboutPage() {
                 id="about-contact-title"
                 className="text-base font-bold text-text-dark"
               >
-                با دیجی باربر در ارتباط باشید
+                با بلو نیل در ارتباط باشید
               </h2>
 
               <p className="mt-2 text-xs leading-7 text-text-muted">

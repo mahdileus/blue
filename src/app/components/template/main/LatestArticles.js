@@ -49,7 +49,7 @@ export default function LatestArticle({ posts = [] }) {
   return (
     <section
       dir="rtl"
-      aria-label="تازه‌های مجله دیجی باربر"
+      aria-label="تازه‌های مجله بلو نیل"
       className="bn-row relative mt-12 min-w-0 font-yekan-bakh md:mt-16"
     >
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -57,7 +57,7 @@ export default function LatestArticle({ posts = [] }) {
           <FiBookOpen aria-hidden="true" className="h-5 w-5 text-action" />
 
           <h2 className="text-lg font-bold text-text-dark md:text-xl">
-            مجله دیجی باربر
+            مجله بلو نیل
           </h2>
         </div>
 

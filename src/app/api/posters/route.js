@@ -9,7 +9,7 @@ export async function GET(req) {
     const { searchParams } = new URL(req.url);
     const type = searchParams.get("type")?.trim() || "main";
 
-    if (!["main", "middle","last"].includes(type)) {
+    if (!["main", "middle", "last", "story"].includes(type)) {
       return NextResponse.json(
         { success: false, message: "نوع پوستر نامعتبر است" },
         { status: 400 }

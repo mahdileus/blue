@@ -26,7 +26,7 @@ export default function ProductCard({ product }) {
   const hasDiscount = Boolean(pricing?.hasDiscount);
   const isPartnerPrice = String(pricing?.priceType || "regular").toLowerCase() === "partner";
   const activeDiscountPercent = isVariable ? maxDiscountPercent : discountPercent;
-  const imageSrc = product.image || product.thumbnail || "/images/default/product.png";
+  const imageSrc = product.image || (product.thumbnail !== "/images/default-product.png" && product.thumbnail) || product.gallery?.[0] || product.variants?.find(v => v.image)?.image || "/bluenial/Group.png";
 
   return (
     <article dir="rtl" className="bn-card group flex h-full min-w-0 flex-col font-yekan-bakh">

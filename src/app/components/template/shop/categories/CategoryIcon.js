@@ -14,7 +14,7 @@ import {
 } from "react-icons/fi";
 
 const icons = new Map([
-  // دسته‌بندی‌های دیجی باربر
+  // دسته‌بندی‌های بلو نیل
   ["hair", FiScissors],
   ["makeup", FiEdit2],
   ["fragrance", FiWind],

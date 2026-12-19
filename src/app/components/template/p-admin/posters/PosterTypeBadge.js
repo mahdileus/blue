@@ -5,6 +5,7 @@ export default function PosterTypeBadge({ type }) {
       label: "اصلی",
       className: "border-[#becbe1] bg-[#dde4f0] text-[#003CFF]",
     },
+    story: { label: "استوری", className: "bg-fourth border-third text-primary" },
     middle: {
       label: "میانی",
       className: "border-[#d6c5e9] bg-[#eee5f7] text-[#75459c]",

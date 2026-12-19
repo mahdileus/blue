@@ -16,7 +16,7 @@ export default function MapBox() {
       {/* header */}
       <div className="text-center mb-14">
         <h2 className="font-kalameh text-3xl md:text-4xl font-bold text-[var(--color-text)]">
-          تماس با اپل‌سیتی
+          تماس با بلو نیل
         </h2>
 
         <p className="text-[var(--color-text)]/60 mt-2">
