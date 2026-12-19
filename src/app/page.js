@@ -18,7 +18,7 @@ import { StoryStrip, CategoryRail, BrandRail, CollectionGrid } from "./component
 
 import SpecialOffer from "./components/template/shop/special-offer/SpecialOffer";
 import HeroSlider from "./components/template/shop/sliders/HeroSlider";
-import { imageUrl, productImage } from "./components/module/products/productImage";
+import { productImage } from "./components/module/products/productImage";
 import LastSlider from "./components/template/shop/sliders/LastSlider";
 import LatestProduct from "./components/template/main/LatestProducts";
 import LatestArticle from "./components/template/main/LatestArticles";
@@ -208,6 +208,14 @@ async function getSpecialOfferProducts(user, limit = 12) {
   return serializeProducts(products, user);
 }
 
+function categoryArtwork(title) {
+  const name = title.replace(/ي/g, "ی").replace(/ك/g, "ک");
+  if (/برقی|دستگاه|یو وی|لامپ|مکنده|دریل/.test(name)) return "/bluenial/home/electric.png";
+  if (/سوهان|ابزار|مانیکور|پدیکور|مراقبت|ضدعفونی|محلول|بهداشت|ریموور/.test(name)) return "/bluenial/home/care.png";
+  if (/ژل|کاشت|پودر|بیلدر|مواد/.test(name)) return "/bluenial/home/gel.png";
+  return "/bluenial/home/polish.png";
+}
+
 export default async function HomePage() {
   await connectToDB();
 
@@ -216,7 +224,7 @@ export default async function HomePage() {
   // Use the same ordered catalog and nested URLs as the storefront menu.
   const [tabs, categories, counts, stories, brands] = await Promise.all([
     getNavbarCategories(),
-    Category.find({ isActive: true }).select("_id slug image").lean(),
+    Category.find({ isActive: true }).select("_id slug").lean(),
     ProductModel.aggregate([
       { $match: { publishStatus: "published", status: "in_stock", ...inStockFilter } },
       { $group: { _id: "$category", count: { $sum: 1 } } },
@@ -276,24 +284,8 @@ export default async function HomePage() {
     title: product.title, href: "/products/" + product.slug,
     image: productImage(product), id: product._id,
   }));
-  const covers = new Map(categories.map(item => [String(item._id), imageUrl(item.image)]));
-  const categoryCards = await Promise.all(catalog.map(async ({id, title, href, count, categoryIds}) => {
-    let image = categoryIds.map(key => covers.get(key)).find(Boolean)
-      || available.find(section => section.id === id)?.products.map(productImage).find(Boolean);
-    // Some categories have no featured row or no photo among the first eight products.
-    if (!image && count) {
-      const photos = ProductModel.find({
-        category: { $in: categoryIds },
-        publishStatus: "published",
-        status: "in_stock",
-        $and: [inStockFilter],
-      }).select("thumbnail gallery variants.image").lean().cursor();
-      for await (const product of photos) {
-        image = productImage(product);
-        if (image) break;
-      }
-    }
-    return { id, title, href, count, image: image || "" };
+  const categoryCards = catalog.map(({id, title, href, count}) => ({
+    id, title, href, count, image: categoryArtwork(title),
   }));
   const storyItems = stories.map(({ _id, ...story }) => ({ ...story, id: String(_id) }));
 
@@ -337,6 +329,10 @@ export default async function HomePage() {
             <p className="container text-center">در حال حاضر محصول موجودی برای نمایش نداریم.</p>
           )}
           <CategoryRail items={categoryCards} detailed />
+          <div className="container bn-home-offers">
+            <img src="/bluenial/home/offer-nails.png" width="615" height="234" loading="lazy" alt="تخفیف ۳۰ درصدی بلو نیل، طراحی ناخن" />
+            <img src="/bluenial/home/offer-polish.png" width="615" height="230" loading="lazy" alt="تخفیف ۳۰ درصدی بلو نیل، لاک آبی" />
+          </div>
           {available.slice(2, 3).map(renderSection)}
           <BrandRail brands={brands.map(({title,logo,slug}) => ({title,logo,slug}))} />
           {available.slice(3, 4).map(renderSection)}

@@ -989,15 +989,13 @@ img[data-product-logo] {
 }
 .bn-hero .bn-glass img[data-product-logo] {width:64%;top:9%;height:57%}
 .bn-stories img[data-product-logo] {object-fit:scale-down!important}
-.bn-category-art {
-  display:grid;place-items:center;aspect-ratio:1;width:100%;overflow:hidden;
-  border-radius:50%;color:#1847d8;background:#f6f8ff;
-  border:1px solid #e6ecfa;transition:background .2s, color .2s;
-}
-.bn-category-art svg {width:39%;height:39%}
-.bn-categories a:hover .bn-category-art {color:#003cff;background:#edf2ff}
-.bn-category-art:has(img) {background:white;border-radius:20%}
-.bn-category-art img {padding:8px;max-height:100%}
+.bn-category-art {display:block;width:100%;aspect-ratio:128/109}
+.bn-category-art img {padding:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.bn-categories .bn-category-art + strong {font-weight:500;margin-top:16px}
+.bn-categories .bn-category-art ~ small {color:#8796b5;font-size:clamp(12px,1.1vw,16px)}
+.bn-home-offers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px;direction:rtl}
+.bn-home-offers img {width:100%;height:auto;display:block}
+@media(max-width:40rem){.bn-home-offers {grid-template-columns:1fr;gap:8px}}
 .bn-deals + .bn-row {margin-top:clamp(180px,16vw,240px)}
 @media(max-width:63.99rem){.bn-deals + .bn-row {margin-top:var(--space)}}
 
