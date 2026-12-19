@@ -1,4 +1,4 @@
-import { FiPackage } from "react-icons/fi";
+import CatalogImage from "@/app/components/module/products/CatalogImage";
 import { getItem, formatNumber, money } from "./orderDetailsUtils";
 
 export default function OrderItemRow({ item }) {
@@ -8,8 +8,7 @@ export default function OrderItemRow({ item }) {
     <article className="min-w-0 rounded-md border border-border p-3 sm:p-4">
       <div className="flex items-start gap-3">
         <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-md bg-light-gray">
-          {product.thumbnail ? (
-            <img
+          <CatalogImage
               src={product.thumbnail}
               alt={product.title}
               loading="lazy"
@@ -17,9 +16,6 @@ export default function OrderItemRow({ item }) {
               height={64}
               className="h-full w-full object-contain p-1"
             />
-          ) : (
-            <FiPackage aria-hidden="true" className="h-6 w-6 text-text-muted" />
-          )}
         </div>
 
         <div className="min-w-0">

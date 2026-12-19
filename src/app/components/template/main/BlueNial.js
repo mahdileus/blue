@@ -66,7 +66,7 @@ export function CategoryRail({ items, detailed = false }) {
         {items.map(item => (
           <Link key={item.id} href={item.href}>
             <span className="bn-category-art">
-              {detailed && item.image ? <CatalogImage src={item.image} name={item.title} loading="lazy" /> :
+              {detailed ? <CatalogImage src={item.image} name={item.title} loading="lazy" /> :
                 <CategoryIcon name={item.title} />}
             </span>
             <strong>{item.title}</strong>

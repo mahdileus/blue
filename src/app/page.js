@@ -313,7 +313,7 @@ export default async function HomePage() {
         />
 
         <main className="bn-home">
-          <HeroSlider products={highlights.filter(item => item.image)} />
+          <HeroSlider products={highlights} />
           <StoryStrip stories={storyItems} highlights={highlights} />
           <CategoryRail items={categoryCards} />
           {specialOfferProducts.length > 0 && <SpecialOffer products={specialOfferProducts} />}

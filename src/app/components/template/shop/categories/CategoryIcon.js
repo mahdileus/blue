@@ -38,5 +38,5 @@ export default function CategoryIcon({ name = "", path, className = "" }) {
   const title = String(name).toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[‌_-]/g, " ");
   const hash = Array.from(title).reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 0);
   const Icon = navigation[path] || categories.find(([pattern]) => pattern.test(title))?.[1] || other[hash % other.length];
-  return <Icon className={className} aria-hidden="true" strokeWidth={1.7} />;
+  return <Icon className={className} aria-hidden="true" strokeWidth={1.45} />;
 }

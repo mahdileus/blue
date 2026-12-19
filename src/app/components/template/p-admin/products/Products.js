@@ -1,10 +1,10 @@
 
 "use client";
 
+import CatalogImage from "@/app/components/module/products/CatalogImage";
 import Link from "next/link";
 import {
   Pencil,
-  Package,
   Eye,
 } from "lucide-react";
 
@@ -42,16 +42,12 @@ export default function AdminProducts({ product }) {
     >
       {/* Product image */}
       <div className="flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#eceff5] bg-[#f8f9fb] p-2 sm:h-30 sm:w-30">
-        {product.thumbnail ? (
-          <img
+        <CatalogImage
             src={product.thumbnail}
             alt={product.title || "تصویر محصول"}
             loading="lazy"
             className="h-full w-full object-contain"
           />
-        ) : (
-          <Package className="h-8 w-8 text-[#a0aabd]" />
-        )}
       </div>
 
       {/* Product information */}

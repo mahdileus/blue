@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import CatalogImage from "@/app/components/module/products/CatalogImage";
+import { BLUE_NAIL_LOGO, imageUrl } from "@/app/components/module/products/productImage";
 import { FiShare2, FiX, FiChevronLeft, FiChevronRight, FiZoomIn } from "react-icons/fi";
 
-const DEFAULT_IMAGE = "/images/default/product.png";
 const controlClass = "grid size-11 shrink-0 place-items-center rounded-sm border border-border bg-white text-action hover:bg-fourth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
 
 export default function ProductGallery({ gallery = [], title }) {
-  const validImages = Array.isArray(gallery) ? gallery.filter(Boolean) : [];
-  const images = validImages.length ? validImages : [DEFAULT_IMAGE];
+  const validImages = Array.isArray(gallery) ? gallery.map(imageUrl).filter(Boolean) : [];
+  const images = validImages.length ? validImages : [BLUE_NAIL_LOGO];
 
   return <Gallery key={JSON.stringify(images)} images={images} title={title} />;
 }
@@ -74,7 +74,7 @@ function Gallery({ images, title }) {
             onClick={() => setIndex(imageIndex)}
             className="relative size-16 shrink-0 rounded-xl border border-border bg-white focus-visible:outline-2 focus-visible:outline-action aria-pressed:border-action"
           >
-            <Image src={src} alt={title || "تصویر محصول"} fill sizes="64px" className="object-contain p-1" />
+            <CatalogImage src={src} alt={title || "تصویر محصول"} fill sizes="64px" className="object-contain p-1" />
           </button>
         ))}
       </div>
@@ -93,7 +93,7 @@ function Gallery({ images, title }) {
           }}
           className="relative block aspect-square w-full rounded-md focus-visible:outline-2 focus-visible:outline-action"
         >
-          <Image src={images[index]} alt={title || "تصویر محصول"} fill priority sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 50vw, 35vw" className="object-contain p-8" />
+          <CatalogImage src={images[index]} alt={title || "تصویر محصول"} fill priority sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 50vw, 35vw" className="object-contain p-8" />
           <span className="absolute bottom-3 right-3 flex items-center gap-2 bg-white px-2 py-1 text-xs text-text-muted">
             <FiZoomIn aria-hidden="true" /> مشاهده بزرگ‌تر
           </span>
@@ -142,7 +142,7 @@ function Gallery({ images, title }) {
               <button type="button" aria-label="بستن گالری" onClick={() => dialogRef.current.close()} className={controlClass}><FiX aria-hidden="true" /></button>
             </div>
             <div className="relative min-h-0 flex-1 bg-light-gray">
-              <Image src={images[index]} alt={title || "تصویر محصول"} fill sizes="90vw" className="object-contain p-4 sm:p-12" />
+              <CatalogImage src={images[index]} alt={title || "تصویر محصول"} fill sizes="90vw" className="object-contain p-4 sm:p-12" />
               {multiple && (
                 <div className="absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between">
                   <button type="button" aria-label="تصویر قبلی" onClick={previous} className={controlClass}><FiChevronRight aria-hidden="true" /></button>

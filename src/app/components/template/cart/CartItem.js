@@ -1,4 +1,5 @@
-import Image from "next/image";
+import CatalogImage from "@/app/components/module/products/CatalogImage";
+import { productImage } from "@/app/components/module/products/productImage";
 import Link from "next/link";
 import CartIcon from "./CartIcons";
 
@@ -14,26 +15,6 @@ function formatPrice(value) {
 
 function formatPercent(value) {
   return toNumber(value).toLocaleString("fa-IR");
-}
-
-function getImageSrc(product) {
-  if (typeof product?.thumbnail === "string") {
-    return product.thumbnail;
-  }
-
-  if (product?.thumbnail?.url) {
-    return product.thumbnail.url;
-  }
-
-  if (typeof product?.image === "string") {
-    return product.image;
-  }
-
-  if (product?.image?.url) {
-    return product.image.url;
-  }
-
-  return "/images/placeholder-product.png";
 }
 
 function getVariantLabel(variant) {
@@ -97,7 +78,7 @@ export default function CartItem({
   const title = product?.title || "محصول بدون عنوان";
   const slug = product?.slug;
 
-  const imageSrc = getImageSrc(product);
+  const imageSrc = productImage(product);
   const variantLabel = getVariantLabel(variant);
 
   const quantity = toNumber(item?.quantity);
@@ -150,7 +131,7 @@ export default function CartItem({
           href={slug ? `/products/${slug}` : "#"}
           className="relative mx-auto h-32 w-32 shrink-0 overflow-hidden rounded-md border border-border bg-light-gray sm:mx-0 sm:h-28 sm:w-28 md:h-32 md:w-32"
         >
-          <Image
+          <CatalogImage
             src={imageSrc}
             alt={title}
             fill

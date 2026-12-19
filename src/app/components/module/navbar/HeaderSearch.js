@@ -1,5 +1,6 @@
 "use client";
 
+import CatalogImage from "@/app/components/module/products/CatalogImage";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -83,7 +84,7 @@ export default function HeaderSearch({ mobile = false }) {
             const price = item.finalPrice ?? item.price;
             return <Link key={item.slug} href={"/products/" + item.slug} onClick={() => { setOpen(false); if (!mobile) setQuery(""); }}
               className="flex items-center gap-3 rounded-lg p-2 hover:bg-fifth">
-              <img src={item.thumbnail || "/images/default-product.png"} alt="" width={48} height={48} className="size-12 shrink-0 rounded-lg object-contain" />
+              <CatalogImage src={item.thumbnail} alt="" width={48} height={48} className="size-12 shrink-0 rounded-lg object-contain" />
               <div className="min-w-0">
                 <p className="truncate text-sm">{highlight(item.title, term)}</p>
                 {!mobile && item.shortDescription && <p className="truncate text-xs text-text-muted">{highlight(item.shortDescription, term)}</p>}

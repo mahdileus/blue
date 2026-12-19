@@ -1,19 +1,27 @@
 "use client";
-import { useState } from "react";
-import CategoryIcon from "../../template/shop/categories/CategoryIcon";
 
-export default function CatalogImage({ src, name, alt = "", ...props }) {
+import { useState } from "react";
+import Image from "next/image";
+import { BLUE_NAIL_LOGO, imageUrl } from "./productImage";
+
+export default function CatalogImage({ src, alt = "", name, fill, priority, sizes, ...props }) {
   const [failed, setFailed] = useState(null);
-  if (!src || failed === src) {
-    return <span className="bn-image-empty" aria-hidden="true"><CategoryIcon name={name} /></span>;
+  const url = imageUrl(src);
+  const fallback = !url || failed === url;
+  const attributes = {
+    ...props,
+    alt: fallback ? "لوگوی بلو نیل" : alt,
+    src: fallback ? BLUE_NAIL_LOGO : url,
+    "data-product-logo": fallback || undefined,
+    ref: node => {
+      // A server-rendered image may fail before the error handler is attached.
+      if (!fallback && node?.complete && !node.naturalWidth) setFailed(url);
+    },
+    onError: fallback ? undefined : () => setFailed(url),
+  };
+  if (fill) {
+    return <Image key={attributes.src} {...attributes} alt={attributes.alt} fill
+      unoptimized={fallback || !url.startsWith("/")} sizes={sizes} priority={priority} />;
   }
-  return (
-    <img {...props} key={src} alt={alt} src={src}
-      ref={node => {
-        // A server-rendered image can fail before React attaches the error handler.
-        if (node?.complete && !node.naturalWidth) setFailed(src);
-      }}
-      onError={() => setFailed(src)}
-    />
-  );
+  return <img key={attributes.src} {...attributes} alt={attributes.alt} />;
 }

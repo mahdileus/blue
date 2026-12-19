@@ -1,8 +1,8 @@
 
+import CatalogImage from "@/app/components/module/products/CatalogImage";
 import Link from "next/link";
 import {
   Pencil,
-  Package,
   PackageCheck,
   PackageX,
 } from "lucide-react";
@@ -83,8 +83,7 @@ export default function ProductRow({
       {/* Thumbnail */}
       <td className="px-4 py-4 align-middle">
         <div className="flex h-13 w-13 items-center justify-center overflow-hidden rounded-xl border border-[#e1e7f0] bg-[#f8f9fb] p-1.5">
-          {product.thumbnail ? (
-            <img
+          <CatalogImage
               src={product.thumbnail}
               alt={product.title || "تصویر محصول"}
               width={52}
@@ -92,9 +91,6 @@ export default function ProductRow({
               loading="lazy"
               className="h-full w-full object-contain"
             />
-          ) : (
-            <Package className="h-5 w-5 text-[#a0aabd]" />
-          )}
         </div>
       </td>
 

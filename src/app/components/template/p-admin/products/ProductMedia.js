@@ -1,11 +1,11 @@
 
 "use client";
 
+import CatalogImage from "@/app/components/module/products/CatalogImage";
 import { useEffect, useRef, useState } from "react";
 import {
   ImagePlus,
   Images,
-  Image as ImageIcon,
   Trash2,
   UploadCloud,
   CheckCircle2,
@@ -173,7 +173,7 @@ export default function ProductMedia({
             <div className="flex min-h-36 items-center justify-center overflow-hidden rounded-xl border border-[#ebe9f3] bg-[#f8f9fb]">
               {thumbnailPreview ? (
                 <div className="relative h-full min-h-36 w-full">
-                  <img
+                  <CatalogImage
                     src={thumbnailPreview}
                     alt="پیش‌نمایش تصویر اصلی محصول"
                     className="absolute inset-0 h-full w-full object-contain p-2"
@@ -186,7 +186,7 @@ export default function ProductMedia({
                 </div>
               ) : (
                 <div className="flex flex-col items-center gap-2 text-[#a0aabd]">
-                  <ImageIcon className="h-7 w-7" />
+                  <CatalogImage className="h-10 w-10" />
                   <span className="text-[11px]">
                     بدون تصویر
                   </span>
@@ -217,7 +217,7 @@ export default function ProductMedia({
                   key={`${image}-${index}`}
                   className="group relative aspect-square overflow-hidden rounded-xl border border-[#ebe9f3] bg-[#f8f9fb]"
                 >
-                  <img
+                  <CatalogImage
                     src={image}
                     alt={`تصویر گالری ${index + 1}`}
                     className="h-full w-full object-contain p-1.5"
@@ -296,7 +296,7 @@ export default function ProductMedia({
                     key={item.id}
                     className="relative aspect-square overflow-hidden rounded-xl border border-[#b9c9e1] bg-[#f8f9fb]"
                   >
-                    <img
+                    <CatalogImage
                       src={item.url}
                       alt={`تصویر جدید ${index + 1}`}
                       className="h-full w-full object-contain p-1.5"
