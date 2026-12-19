@@ -5,7 +5,7 @@ import Category from "@/models/Category";
 import {
     getAllItems,
     getItemQuantities,
-} from "@/lib/hesabfa";
+} from "@/lib/hesabfa/index.js";
 
 import {
     groupHesabfaProducts,

@@ -13,7 +13,7 @@ import {
   saveContact,
   saveInvoice,
   saveInvoicePayment,
-} from "@/lib/hesabfa";
+} from "@/lib/hesabfa/index.js";
 import { siteToHesabfaPrice } from "@/lib/hesabfa/mappers/money.mapper";
 
 const LOCK_MS = 2 * 60 * 1000;

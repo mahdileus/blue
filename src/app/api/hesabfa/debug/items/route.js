@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { authAdmin } from "@/utils/auth-server";
-import { getAllItems } from "@/lib/hesabfa";
+import { getAllItems } from "@/lib/hesabfa/index.js";
 
 export async function GET(req) {
   const hesabfaAdmin = await authAdmin();

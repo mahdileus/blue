@@ -8,7 +8,7 @@ import Product from "@/models/Product";
 import {
   getAllItems,
   getItemQuantities,
-} from "@/lib/hesabfa";
+} from "@/lib/hesabfa/index.js";
 
 import { calcFinalPrice } from "@/utils/productPricing";
 

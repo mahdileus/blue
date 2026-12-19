@@ -1,7 +1,7 @@
 import connectToDB from "@/configs/db";
 import Product from "@/models/Product";
 
-import { getAllItems, getItemQuantities } from "@/lib/hesabfa";
+import { getAllItems, getItemQuantities } from "@/lib/hesabfa/index.js";
 import { normalizeHesabfaItem } from "../mappers/item.mapper";
 import { createStockIndex } from "../mappers/stock.mapper";
 import { hesabfaToSitePrice } from "../mappers/money.mapper";

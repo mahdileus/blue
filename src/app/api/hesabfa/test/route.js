@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import {
   getCurrency,
   getBusinessInfo,
-} from "@/lib/hesabfa";
+} from "@/lib/hesabfa/index.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

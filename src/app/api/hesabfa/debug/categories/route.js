@@ -1,6 +1,6 @@
 import { authAdmin } from "@/utils/auth-server";
 import { NextResponse } from "next/server";
-import { getProductCategories } from "@/lib/hesabfa";
+import { getProductCategories } from "@/lib/hesabfa/index.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

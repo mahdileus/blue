@@ -1,7 +1,7 @@
 import {
   getAllItems,
   getItemQuantities,
-} from "@/lib/hesabfa";
+} from "@/lib/hesabfa/index.js";
 
 import {
   groupHesabfaProducts,

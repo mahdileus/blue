@@ -5,7 +5,7 @@ import Category from "@/models/Category";
 
 import {
   getProductCategories,
-} from "@/lib/hesabfa";
+} from "@/lib/hesabfa/index.js";
 
 function createCategorySlug(title, fullPath) {
   const normalized = String(title || "category")

@@ -1,7 +1,7 @@
 import { authAdmin } from "@/utils/auth-server";
 import { NextResponse } from "next/server";
 
-import { getItems } from "@/lib/hesabfa";
+import { getItems } from "@/lib/hesabfa/index.js";
 
 import {
   groupHesabfaProducts,
