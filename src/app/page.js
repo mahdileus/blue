@@ -18,7 +18,7 @@ import { StoryStrip, CategoryRail, BrandRail, CollectionGrid } from "./component
 
 import SpecialOffer from "./components/template/shop/special-offer/SpecialOffer";
 import HeroSlider from "./components/template/shop/sliders/HeroSlider";
-import { productImage } from "./components/module/products/productImage";
+import { imageUrl, productImage } from "./components/module/products/productImage";
 import LastSlider from "./components/template/shop/sliders/LastSlider";
 import LatestProduct from "./components/template/main/LatestProducts";
 import LatestArticle from "./components/template/main/LatestArticles";
@@ -216,7 +216,7 @@ export default async function HomePage() {
   // Use the same ordered catalog and nested URLs as the storefront menu.
   const [tabs, categories, counts, stories, brands] = await Promise.all([
     getNavbarCategories(),
-    Category.find({ isActive: true }).select("_id slug").lean(),
+    Category.find({ isActive: true }).select("_id slug image").lean(),
     ProductModel.aggregate([
       { $match: { publishStatus: "published", status: "in_stock", ...inStockFilter } },
       { $group: { _id: "$category", count: { $sum: 1 } } },
@@ -276,9 +276,24 @@ export default async function HomePage() {
     title: product.title, href: "/products/" + product.slug,
     image: productImage(product), id: product._id,
   }));
-  const categoryCards = catalog.map(({id, title, href, count}) => ({
-    id, title, href, count,
-    image: available.find(section => section.id === id)?.products.map(productImage).find(Boolean) || "",
+  const covers = new Map(categories.map(item => [String(item._id), imageUrl(item.image)]));
+  const categoryCards = await Promise.all(catalog.map(async ({id, title, href, count, categoryIds}) => {
+    let image = categoryIds.map(key => covers.get(key)).find(Boolean)
+      || available.find(section => section.id === id)?.products.map(productImage).find(Boolean);
+    // Some categories have no featured row or no photo among the first eight products.
+    if (!image && count) {
+      const photos = ProductModel.find({
+        category: { $in: categoryIds },
+        publishStatus: "published",
+        status: "in_stock",
+        $and: [inStockFilter],
+      }).select("thumbnail gallery variants.image").lean().cursor();
+      for await (const product of photos) {
+        image = productImage(product);
+        if (image) break;
+      }
+    }
+    return { id, title, href, count, image: image || "" };
   }));
   const storyItems = stories.map(({ _id, ...story }) => ({ ...story, id: String(_id) }));
 

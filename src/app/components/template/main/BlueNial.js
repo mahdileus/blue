@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 
-import CategoryIcon from "../shop/categories/CategoryIcon";
 import CatalogImage from "../../module/products/CatalogImage";
 
 export function StoryStrip({ stories, highlights }) {
@@ -66,8 +65,7 @@ export function CategoryRail({ items, detailed = false }) {
         {items.map(item => (
           <Link key={item.id} href={item.href}>
             <span className="bn-category-art">
-              {detailed ? <CatalogImage src={item.image} name={item.title} loading="lazy" /> :
-                <CategoryIcon name={item.title} />}
+              <CatalogImage src={item.image} alt={item.title} loading="lazy" />
             </span>
             <strong>{item.title}</strong>
             {detailed && <small>{item.count.toLocaleString("fa-IR")} محصول</small>}
