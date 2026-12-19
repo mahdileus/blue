@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 
-const icons = ["1686555519", "16865555129", "16865555139", "16865555149"];
-const cover = i => "/bluenial/Ellipse " + (i === 1 ? 1606 : 1605) + ".png";
+import CategoryIcon from "../shop/categories/CategoryIcon";
+import CatalogImage from "../../module/products/CatalogImage";
 
 export function StoryStrip({ stories, highlights }) {
   const dialog = useRef(null);
@@ -23,7 +23,7 @@ export function StoryStrip({ stories, highlights }) {
             setIndex(i);
             dialog.current.showModal();
           }}>
-            <span><img src={stories.length ? story.image : cover(i)} alt="" /></span>
+            <span className="bn-story-cover"><CatalogImage src={story.image} name={story.title} /></span>
             <strong className="line-clamp-1" title={story.title}>{story.title}</strong>
           </button>
         ))}
@@ -41,7 +41,7 @@ export function StoryStrip({ stories, highlights }) {
           </div>
           <picture>
             {item.mobileImage && <source media="(max-width:767px)" srcSet={item.mobileImage} />}
-            <img className="w-full h-[51dvh] object-contain" src={item.image && item.image !== "/images/default-product.png" ? item.image : cover(index)} alt={item.title} />
+            <CatalogImage className="w-full h-[51dvh] object-contain" src={item.image} name={item.title} alt={item.title} />
           </picture>
           <div aria-live="polite" className="p-4 text-center">
             <strong>{item.title}</strong>
@@ -63,27 +63,18 @@ export function CategoryRail({ items, detailed = false }) {
   return (
     <nav className="container" aria-label={detailed ? "تعداد محصولات دسته‌ها" : "دسته‌بندی محصولات"}>
       <div className="bn-categories">
-        {items.map((item,i) => (
+        {items.map(item => (
           <Link key={item.id} href={item.href}>
-            <img alt="" src={detailed ? "/bluenial/Group " + icons[i % 4] + ".png" : "/bluenial/Ellipse-1605.png"} />
+            <span className="bn-category-art">
+              {detailed && item.image ? <CatalogImage src={item.image} name={item.title} loading="lazy" /> :
+                <CategoryIcon name={item.title} />}
+            </span>
             <strong>{item.title}</strong>
             {detailed && <small>{item.count.toLocaleString("fa-IR")} محصول</small>}
           </Link>
         ))}
       </div>
     </nav>
-  );
-}
-
-export function CategoryPosters() {
-  return (
-    <div className="container bn-posters">
-      {[97,96,95,94].map(n => (
-        <Link key={n} href={n === 96 ? "/products?hasDiscount=true" : "/products"}>
-          <img alt={n === 96 ? "محصولات تخفیف‌دار" : "مشاهده فروشگاه"} src={"/bluenial/Rectangle " + n + ".png"} loading="lazy" />
-        </Link>
-      ))}
-    </div>
   );
 }
 
@@ -95,7 +86,7 @@ export function BrandRail({ brands }) {
       <div className="bn-categories">
         {brands.map(brand => (
           <Link key={brand.slug} href={"/products?manufacturers=" + encodeURIComponent(brand.slug)}>
-            {brand.logo && <img alt="" src={brand.logo} loading="lazy" />}
+            <CatalogImage src={brand.logo} name={brand.title} loading="lazy" />
             <strong>{brand.title}</strong>
           </Link>
         ))}
@@ -116,7 +107,7 @@ export function CollectionGrid({ groups }) {
           <div className="grid grid-cols-2 gap-3">
             {group.items.map(item => (
               <Link key={item.href} href={item.href} className="min-w-0">
-                <img alt="" loading="lazy" src={item.image && item.image !== "/images/default-product.png" ? item.image : "/bluenial/Rectangle 92.png"} className="rounded-2xl w-full aspect-[4/3] bg-light-gray object-contain"/>
+                <CatalogImage loading="lazy" src={item.image} name={item.title} className="rounded-2xl w-full aspect-[4/3] bg-light-gray object-contain"/>
                 <span className="block truncate mt-1 text-xs text-text-muted">{item.title}</span>
               </Link>
             ))}

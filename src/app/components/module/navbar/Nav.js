@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { FiChevronDown } from "react-icons/fi";
 
 import { getNavLinks } from "./navLinks";
+import CategoryIcon from "../../template/shop/categories/CategoryIcon";
 import NavMegaMenu from "./NavMegamenu";
 
 export default function Nav({
@@ -16,6 +17,7 @@ export default function Nav({
   const id = useId();
 
   const navRef = useRef(null);
+  const pinned = useRef(false);
   const closeTimer = useRef(null);
   const triggers = useRef(new Map());
 
@@ -30,6 +32,7 @@ export default function Nav({
 
   function closeMenu() {
     cancelClose();
+    pinned.current = false;
     setOpened(null);
   }
 
@@ -47,6 +50,7 @@ export default function Nav({
         return;
       }
 
+      pinned.current = false;
       setOpened(null);
     }, 250);
   }
@@ -55,6 +59,7 @@ export default function Nav({
     function handleOutside(event) {
       if (!navRef.current?.contains(event.target)) {
         clearTimeout(closeTimer.current);
+        pinned.current = false;
         setOpened(null);
       }
     }
@@ -72,7 +77,7 @@ export default function Nav({
       ref={navRef}
       dir="rtl"
       aria-label="منوی اصلی"
-      className="relative flex flex-wrap items-center justify-center gap-x-2 xl:gap-x-4"
+      className="bn-nav relative flex flex-wrap items-center justify-center gap-x-2 xl:gap-x-4"
       onMouseEnter={cancelClose}
       onMouseLeave={scheduleClose}
       onBlur={(event) => {
@@ -108,6 +113,7 @@ export default function Nav({
         return (
           <div
             key={link.path}
+            data-current={open || (active && opened?.pathname !== pathname) || undefined}
             onMouseEnter={() => {
               // حرکت موس، پنلی را که کاربر داخلش تایپ/Tab می‌کند عوض نکند.
               const focusedPanel =
@@ -142,6 +148,7 @@ export default function Nav({
                 }
                 className="flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-action"
               >
+                {hasTabs && <CategoryIcon path={link.path} className="size-4" />}
                 {link.name}
 
                 {link.badge && (
@@ -165,8 +172,8 @@ export default function Nav({
                   aria-expanded={open}
                   aria-controls={open ? panelId : undefined}
                   onClick={() => {
-                    if (open) closeMenu();
-                    else openMenu(link.path);
+                    if (open && pinned.current) closeMenu();
+                    else { pinned.current = true; openMenu(link.path); }
                   }}
                   className="grid h-11 w-8 place-items-center rounded-sm transition-colors hover:text-action focus-visible:outline-2 focus-visible:outline-action"
                 >
@@ -181,12 +188,7 @@ export default function Nav({
                 </button>
               )}
 
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 bottom-0 h-px bg-primary transition-opacity ${
-                  active || open ? "opacity-100" : "opacity-0"
-                }`}
-              />
+
             </div>
 
             {open && (

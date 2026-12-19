@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import { FiArrowLeft, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import CategoryIcon from "../shop/categories/CategoryIcon";
 import ProductCard from "../../module/products/ProductCard";
 
 import "swiper/css";
@@ -56,7 +57,7 @@ export default function LatestProduct({
     <section dir="rtl" aria-label={title || "محصولات فروشگاه"} className="container bn-row relative mt-12 font-yekan-bakh md:mt-16">
       <header className="mb-5 flex items-center justify-between gap-3 md:mb-7">
         <div className="flex min-w-0 items-center gap-3">
-          <img alt="" src="/bluenial/heading.svg" width="29" height="25" />
+          <CategoryIcon name={title} className="size-6 shrink-0 text-primary" />
           <h2 className="text-base font-bold leading-7 text-text-dark md:text-xl">{title}</h2>
         </div>
         <span aria-hidden="true" className="flex-1" />

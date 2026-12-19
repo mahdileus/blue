@@ -1,3 +1,5 @@
+import CatalogImage from "./CatalogImage";
+import { productImage } from "./productImage";
 import Link from "next/link";
 import ProductPrice from "./ProductPrice";
 import ProductDiscountBadge from "./ProductDiscountBadge";
@@ -26,7 +28,7 @@ export default function ProductCard({ product }) {
   const hasDiscount = Boolean(pricing?.hasDiscount);
   const isPartnerPrice = String(pricing?.priceType || "regular").toLowerCase() === "partner";
   const activeDiscountPercent = isVariable ? maxDiscountPercent : discountPercent;
-  const imageSrc = product.image || (product.thumbnail !== "/images/default-product.png" && product.thumbnail) || product.gallery?.[0] || product.variants?.find(v => v.image)?.image || "/bluenial/Group.png";
+  const imageSrc = productImage(product);
 
   return (
     <article dir="rtl" className="bn-card group flex h-full min-w-0 flex-col font-yekan-bakh">
@@ -36,7 +38,8 @@ export default function ProductCard({ product }) {
           aria-label={product.title || "مشاهده محصول"}
           className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-white focus-visible:outline-2 focus-visible:outline-action"
         >
-          <img
+          <CatalogImage
+            name={product.title}
             src={imageSrc}
             alt={product.alt || product.title || "تصویر محصول"}
             loading="lazy"

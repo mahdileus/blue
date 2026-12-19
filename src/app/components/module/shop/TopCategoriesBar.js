@@ -1,5 +1,6 @@
 "use client";
 
+import CategoryIcon from "../../template/shop/categories/CategoryIcon";
 import {
   getCategoryPath,
   optionLabel,
@@ -43,7 +44,7 @@ export default function TopCategoriesBar({
               if (path) updateFilter("categoryPath", path);
             }}
             className={`
-              min-h-10 shrink-0 rounded-md border
+              inline-flex items-center gap-2 min-h-10 shrink-0 rounded-full border
               px-3 py-2 text-xs font-medium transition-colors
               focus-visible:outline-2 focus-visible:outline-offset-2
               focus-visible:outline-action
@@ -54,6 +55,7 @@ export default function TopCategoriesBar({
               }
             `}
           >
+            <CategoryIcon name={optionLabel(category)} className="size-4" />
             {optionLabel(category)}
           </button>
         );

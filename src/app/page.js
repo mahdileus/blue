@@ -14,11 +14,11 @@ import { getNavbarCategories } from "@/lib/navigation/getNavbarCategories";
 import Poster from "@/models/Poster";
 import Manufacturer from "@/models/Manufacturer";
 
-import { StoryStrip, CategoryPosters, CategoryRail, BrandRail, CollectionGrid } from "./components/template/main/BlueNial";
+import { StoryStrip, CategoryRail, BrandRail, CollectionGrid } from "./components/template/main/BlueNial";
 
 import SpecialOffer from "./components/template/shop/special-offer/SpecialOffer";
 import HeroSlider from "./components/template/shop/sliders/HeroSlider";
-import MiddleSlider from "./components/template/shop/sliders/MiddleSlider";
+import { productImage } from "./components/module/products/productImage";
 import LastSlider from "./components/template/shop/sliders/LastSlider";
 import LatestProduct from "./components/template/main/LatestProducts";
 import LatestArticle from "./components/template/main/LatestArticles";
@@ -214,7 +214,7 @@ export default async function HomePage() {
   const user = await authUser();
 
   // Use the same ordered catalog and nested URLs as the storefront menu.
-  const [tabs, categories, counts, stories, brands, posters] = await Promise.all([
+  const [tabs, categories, counts, stories, brands] = await Promise.all([
     getNavbarCategories(),
     Category.find({ isActive: true }).select("_id slug").lean(),
     ProductModel.aggregate([
@@ -223,7 +223,6 @@ export default async function HomePage() {
     ]),
     Poster.getActivePosters("story").select("title subtitle image mobileImage href linkTarget buttonText").lean(),
     Manufacturer.find({ isActive: true }).select("title logo slug").sort({ sortOrder: 1, title: 1 }).limit(12).lean(),
-    Poster.getActivePosters("main").select("-_id title image mobileImage href linkTarget").lean(),
   ]);
   const ids = new Map(categories.map(item => [item.slug, String(item._id)]));
   const stockCounts = new Map(counts.map(item => [String(item._id), item.count]));
@@ -275,7 +274,11 @@ export default async function HomePage() {
   const available = categorySections.filter(section => section.products.length);
   const highlights = available.flatMap(section => section.products.slice(0, 2)).slice(0, 8).map(product => ({
     title: product.title, href: "/products/" + product.slug,
-    image: product.thumbnail, id: product._id,
+    image: productImage(product), id: product._id,
+  }));
+  const categoryCards = catalog.map(({id, title, href, count}) => ({
+    id, title, href, count,
+    image: available.find(section => section.id === id)?.products.map(productImage).find(Boolean) || "",
   }));
   const storyItems = stories.map(({ _id, ...story }) => ({ ...story, id: String(_id) }));
 
@@ -297,6 +300,12 @@ export default async function HomePage() {
     <>
       <div className="relative z-10 font-yekan-bakh">
         <Navbar
+          previews={available.map(section => ({
+            path: section.href,
+            products: section.products.slice(0, 3).map(item => ({
+              title: item.title, image: productImage(item), href: "/products/" + item.slug,
+            })),
+          }))}
           isLogin={Boolean(user)}
           userName={user?.name || null}
           partnerStatus={user?.partnerStatus}
@@ -304,24 +313,22 @@ export default async function HomePage() {
         />
 
         <main className="bn-home">
-          <HeroSlider posters={posters} products={highlights} />
+          <HeroSlider products={highlights.filter(item => item.image)} />
           <StoryStrip stories={storyItems} highlights={highlights} />
-          <CategoryRail items={catalog} />
+          <CategoryRail items={categoryCards} />
           {specialOfferProducts.length > 0 && <SpecialOffer products={specialOfferProducts} />}
-          <CategoryPosters />
           {available.slice(0, 2).map(renderSection)}
           {!available.length && !specialOfferProducts.length && (
             <p className="container text-center">در حال حاضر محصول موجودی برای نمایش نداریم.</p>
           )}
-          <CategoryRail items={catalog} detailed />
-          <MiddleSlider />
+          <CategoryRail items={categoryCards} detailed />
           {available.slice(2, 3).map(renderSection)}
           <BrandRail brands={brands.map(({title,logo,slug}) => ({title,logo,slug}))} />
           {available.slice(3, 4).map(renderSection)}
           <CollectionGrid groups={available.slice(0,4).map(section => ({
             title: section.title, href: section.href,
             items: section.products.slice(0,4).map(product => ({
-              title: product.title, href: "/products/" + product.slug, image: product.thumbnail,
+              title: product.title, href: "/products/" + product.slug, image: productImage(product),
             })),
           }))} />
           {available.slice(4).map(renderSection)}

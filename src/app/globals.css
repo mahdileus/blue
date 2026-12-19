@@ -833,10 +833,10 @@ html.dark .applecity-toast {
   background:linear-gradient(140deg,#ffffff38,#ffffff12);
   backdrop-filter:blur(4px); box-shadow:0 20px 50px #0002;
 }
-.bn-glass img { position:absolute; }
-.bn-glass span {
-  position:absolute; bottom:-5%; font-family:Arial,sans-serif; font-weight:400; letter-spacing:-.06em;
-  font-size:min(6.7vw,120px); color:#ffffffdb; line-height:1.3;
+.bn-glass img { position:absolute; top:6%; height:67%; max-width:85%; border-radius:clamp(6px,1vw,18px); }
+.bn-glass span[dir] {
+  position:absolute; bottom:0; font-family:Arial,sans-serif; font-weight:400; letter-spacing:-.06em;
+  font-size:min(6vw,108px); color:#ffffffdb; line-height:1.3;
 }
 .bn-deals {
   margin-block:3rem; background:#908b87 url('/bluenial/Group 1686555502.png') right center / auto 100% no-repeat;
@@ -858,19 +858,17 @@ html.dark .applecity-toast {
 }
 .bn-footer {padding-bottom:1.5rem}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .bn-card,.bn-stories span {transition:transform .35s,box-shadow .35s}
+  .bn-card,.bn-stories .bn-story-cover {transition:transform .35s,box-shadow .35s}
   .bn-card:hover,.bn-stories a:hover span {transform:translateY(-4px);box-shadow:4px 6px 30px -10px #003cff40}
   .bn-row .swiper {padding-block:10px!important}
 }
 @media(max-width:63.99rem) {
   .bn-caption {display:none}
   .bn-glass {right:5%;top:44%;width:30%;height:50%}
-  .bn-posters {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 }
 @media(max-width:40rem) {
   .bn-card > div:last-child > div:last-child {flex-wrap:wrap;gap:.25rem}
   .bn-card > div:last-child > div:last-child > div {flex-basis:4rem; overflow-wrap:anywhere}
-  .bn-posters strong {font-size:.75rem}
   .bn-deals {margin-block:2rem}
 }
 @media(min-width:90rem) {
@@ -884,7 +882,6 @@ html.dark .applecity-toast {
   .bn-head > .grid > a {grid-column:1;grid-row:1}
   .bn-head > .grid > div:nth-child(2) {grid-column:3;grid-row:1}
   .bn-head > .grid > div:last-child {grid-column:4;grid-row:1}
-  .bn-head nav a {padding-inline:.65rem}
 }
 @media(min-width:90rem) and (max-width:106rem) {
   .bn-head > .grid > a span {display:none}
@@ -905,7 +902,7 @@ html.dark .applecity-toast {
 .bn-hero-foot button {display:grid;place-items:center;border:1px solid;border-radius:99px;width:54px;height:36px}
 .bn-stories,.bn-categories {display:flex;overflow-x:auto;gap:12px;align-items:flex-start;justify-content:space-between;padding-block:5px;scrollbar-width:thin}
 .bn-stories button,.bn-categories a {flex:0 0 clamp(80px,8.35vw,120px);text-align:center;scroll-snap-align:start}
-.bn-stories button span {display:block;border-radius:50%;padding:3px;background:linear-gradient(#ffd400,#f58220,#9100ff,#003cff)}
+.bn-stories .bn-story-cover {display:block;border-radius:50%;padding:3px;background:linear-gradient(#ffd400,#f58220,#9100ff,#003cff)}
 .bn-stories img,.bn-categories img {width:100%;aspect-ratio:1;object-fit:contain}
 .bn-stories img {border:5px solid white;object-fit:cover;border-radius:50%}
 .bn-stories strong,.bn-categories strong {font-weight:800;margin-top:8px;line-height:1.6}
@@ -915,8 +912,6 @@ html.dark .applecity-toast {
 .bn-viewer {width:min(420px,94vw);margin:auto;border-radius:24px;background:white;color:black}
 .bn-viewer::backdrop {background:#060d28bb;backdrop-filter:blur(6px)}
 .bn-viewer button {display:grid;place-items:center;width:44px;height:44px;border-radius:100%;background:#eceff5;font-size:22px}
-.bn-posters {display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.bn-posters img {width:100%;height:100%;object-fit:cover;border-radius:16px}
 .bn-row header a {background:transparent;color:black;font-size:14px;font-weight:800;padding:0}
 .bn-row header button {width:54px;height:36px;background:#f8f9fb;border:0}
 .bn-row h2 {font-size:clamp(18px,1.67vw,24px)}
@@ -932,12 +927,9 @@ html.dark .applecity-toast {
 .bn-deals .bn-bag {width:36px;height:44px}
 .bn-deals .bn-card strong {font-size:13px}
 .bn-head form {background:#ebe9f3;border:0}
-.bn-head nav > div:not(:last-child) {border-inline-end:1px solid #ebe9f3}
-.bn-head nav a:not(:hover) {color:black}
 @media(min-width:64rem){
   .bn-deals {background-color:#908b87;margin-bottom:0}
   .bn-deals > div {height:clamp(340px,25vw,400px)}
-  .bn-deals + .bn-posters {margin-top:200px}
   .bn-deals .special-offer-minimal {margin-top:1.2rem}
   .bn-deals .bn-intro {border:0}
 }
@@ -953,8 +945,6 @@ html.dark .applecity-toast {
 @media(max-width:47.99rem){
   .bn-home {--space:60px}
   .bn-home .container,.bn-head .container,.bn-footer .container {width:80%;padding-inline:0}
-  .bn-posters {grid-template-columns:repeat(2,1fr)}
-  .bn-posters a:nth-child(n+3) {display:none}
   .bn-row header a {font-size:12px;gap:4px}
   .bn-row header a svg {width:32px;height:24px;padding:4px}
   .bn-row header img {width:20px}
@@ -964,7 +954,6 @@ html.dark .applecity-toast {
   .bn-head .container:first-child {grid-template-columns:1fr auto 1fr}
 
 }
-@media(max-width:39.99rem) {.bn-posters {grid-template-columns:1fr}}
 @media(hover:hover) {
   .bn-stories button:hover span,.bn-categories a:hover img {transform:scale(1.04)}
   .bn-row header button:hover,.bn-hero-foot button:hover,.bn-row header a:hover svg {background:#ff9b3d;color:white}
@@ -984,4 +973,73 @@ html.dark .applecity-toast {
  .bn-home .bn-deals .bn-card > div:first-child > a {aspect-ratio:1.15}
  .bn-home .bn-deals .bn-card {--card-pad:20px}
  .bn-deals .bn-bag {width:56px;height:52px}
+}
+
+/* Shared catalog artwork */
+.bn-category-art,.bn-image-empty {
+  display:grid;place-items:center;aspect-ratio:1;width:100%;overflow:hidden;
+  border-radius:30%;color:#1847d8;background:linear-gradient(145deg,#f6faff,#dce7ff);
+  border:1px solid #dfe8ff;
+}
+.bn-category-art {transition:transform .2s ease}
+.bn-category-art svg,.bn-image-empty svg {width:48%;height:48%;filter:drop-shadow(0 5px 5px #003cff22)}
+.bn-categories a:nth-child(3n+2) .bn-category-art {background:linear-gradient(145deg,#f8f6ff,#e7e1ff);color:#6742ca}
+.bn-categories a:nth-child(3n) .bn-category-art {background:linear-gradient(145deg,#f4fbff,#d0f0f8);color:#007a9d}
+.bn-categories a:hover .bn-category-art {transform:translateY(-3px)}
+.bn-category-art:has(img) {background:white}
+.bn-category-art img {padding:8px;max-height:100%}
+.bn-story-cover .bn-image-empty {border-radius:50%;border:4px solid white}
+.bn-viewer .bn-image-empty {width:min(80%,36dvh);margin:auto}
+.bn-glass .bn-image-empty {width:55%;background:transparent;color:white;border:0}
+.bn-deals + .bn-row {margin-top:clamp(180px,16vw,240px)}
+@media(max-width:63.99rem){.bn-deals + .bn-row {margin-top:var(--space)}}
+
+/* Desktop navigation */
+.bn-nav {gap:.2rem;color:#172447}
+.bn-nav > div > div:first-child {border-radius:99px;color:inherit;transition:background .16s}
+.bn-nav > div > div:first-child > a {font-size:13px;padding-inline:14px;white-space:nowrap;color:inherit;background:transparent}
+.bn-nav > div > div:first-child:has(button) > a {padding-inline-end:0}
+.bn-nav > div > div:first-child > button {color:inherit;margin-inline-end:4px}
+.bn-nav > div:hover > div:first-child {background:#edf3ff;color:#003cff}
+.bn-nav > div[data-current] > div:first-child {background:#003cff;color:white;box-shadow:0 6px 14px #003cff22}
+.bn-mega {position:absolute;inset-inline:0;top:100%;padding-top:10px;z-index:60}
+.bn-menu-surface {
+  display:grid;grid-template-columns:clamp(220px,21vw,275px) minmax(0,1fr);
+  border-radius:24px;overflow:hidden;background:white;box-shadow:0 22px 65px #0e245830;
+  border:1px solid #dce5f8;max-height:70dvh;height:min(470px,70dvh);text-align:start;
+}
+.bn-menu-surface aside {display:flex;flex-direction:column;min-height:0;background:#f5f8ff;border-inline-end:1px solid #e6ecfa}
+.bn-menu-surface aside h3 {font-weight:800;font-size:14px;padding:20px}
+.bn-menu-surface aside ul,.bn-menu-surface section {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.bn-menu-surface aside ul {flex:1;padding:0 10px 10px}
+.bn-menu-surface a {display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.75;border-radius:12px;padding:10px 12px}
+.bn-menu-surface a:hover,.bn-menu-surface a[aria-current] {background:#eef3ff;color:#003cff}
+.bn-menu-surface svg {flex:none;width:19px;height:19px}
+.bn-menu-surface aside li a {margin-bottom:3px;min-height:44px;font-weight:600}
+.bn-menu-surface aside li a svg:last-child,.bn-menu-surface aside > a svg {margin-inline-start:auto;width:15px}
+.bn-menu-surface aside li a[data-selected=true] {background:#003cff;color:white;box-shadow:0 5px 10px #003cff20}
+.bn-menu-surface aside > a {background:white;margin:10px;color:#003cff;font-weight:800}
+.bn-menu-surface section {min-width:0;padding:20px 24px}
+.bn-menu-surface header {display:flex;align-items:center;gap:12px;border-bottom:1px solid #e6ecfa;padding-bottom:16px}
+.bn-menu-surface header > svg,.bn-mobile-icon {color:#003cff;background:#ecf2ff;width:38px;height:38px;padding:8px;border-radius:12px;flex:none}
+.bn-menu-surface header h3 {font-weight:800;font-size:18px}
+.bn-menu-surface header a {margin-inline-start:auto;background:#edf3ff;color:#003cff;font-weight:700}
+.bn-subcategories,.bn-preview-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.bn-subcategories a:first-child {font-weight:800;color:#123789;background:#f6f8fe}
+.bn-subcategories a:not(:first-child) {padding-block:6px;color:#47536d}
+.bn-preview-grid a {flex-direction:column;border:1px solid #e7ecf6;text-align:center;padding:12px}
+.bn-preview-grid img,.bn-preview-grid .bn-image-empty {height:clamp(100px,14vw,180px);object-fit:contain;max-width:100%}
+.bn-menu-surface .bn-leaf {margin-top:20px;justify-content:center;min-height:180px;background:linear-gradient(130deg,#f8faff,#edf3ff);color:#1745d0;font-weight:800}
+.bn-menu-surface .bn-leaf svg:first-child {width:48px;height:48px}
+.bn-mobile a,.bn-mobile summary {font-weight:600;border-radius:14px;padding-block:8px}
+.bn-mobile details[open] > summary {background:#eff4ff;color:#003cff}
+.bn-mobile summary svg:last-child {margin-inline-start:auto}
+.bn-mobile details[open] summary svg:last-child {transform:rotate(180deg)}
+.bn-mobile details {padding-block:4px}
+@media(min-width:90rem) {
+  .bn-head .bn-nav {position:static}
+  .bn-mega {top:calc(50% + 22px)}
+  .bn-head {grid-template-columns:auto minmax(0,1fr) clamp(150px,13vw,230px) auto;gap:12px}
+  .bn-nav > div > div:first-child > a {padding-inline:10px}
+  .bn-head:has(.bn-nav > div:nth-child(6)) > .grid > a span {display:none}
 }
